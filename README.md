@@ -142,3 +142,18 @@ html_extractor_bot/
 - **Non-root user** — container runs as `botuser` (UID 1000).
 - **Volumes** — `logs/`, `database/`, and `extract/` are mounted as named volumes so data persists across container restarts.
 - **No exposed port** — this is a polling-based background worker, not a web server.
+
+
+### Wispbyte deployment fix
+
+Set the server startup command to:
+
+```bash
+bash start.sh
+```
+
+The startup script removes the unrelated `telegram` PyPI package (which can conflict with
+`python-telegram-bot`), installs the exact dependencies from `requirements.txt`, and then
+starts `bot.py`. If Wispbyte has a separate **Packages/Requirements** setting, keep it pointed
+at `requirements.txt`. Set `TELEGRAM_BOT_TOKEN` in the server environment variables; do not
+paste your token into public logs or source code.
